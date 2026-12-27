@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusFlow | Study Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>FocusFlow<small>STUDY STUDIO</small></div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="nav active" data-page="timerPage">
+          <span>◷</span> Focus Timer
+        </button>
+        <button class="nav" data-page="analyticsPage">
+          <span>▥</span> Analytics
+        </button>
+        <button class="nav" data-page="historyPage">
+          <span>▤</span> Session History
+        </button>
+        <button class="nav" data-page="settingsPage">
+          <span>⚙</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <div class="eyebrow">FOCUS PRINCIPLE</div>
+        <p>Small sessions create big results.</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">STUDY WORKSPACE</div>
+          <h1 id="pageTitle">Focus Timer</h1>
+        </div>
+        <div class="date" id="todayDate"></div>
+      </header>
+
+      <section id="timerPage" class="page">
+        <div class="dashboard-grid">
+          <article class="timer-card">
+            <div class="timer-header">
+              <div>
+                <div class="eyebrow">YOUR WORKSPACE</div>
+                <h2>Focus session</h2>
+              </div>
+              <span class="status" id="status">Ready</span>
+            </div>
+
+            <div class="mode-tabs" aria-label="Timer mode">
+              <button class="mode active" data-mode="focus">Focus</button>
+              <button class="mode" data-mode="short">Short break</button>
+              <button class="mode" data-mode="long">Long break</button>
+            </div>
+
+            <div class="timer-ring">
+              <svg viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="ring-track" cx="110" cy="110" r="98"/>
+                <circle id="timerProgress" class="ring-progress"
+                  cx="110" cy="110" r="98"/>
+              </svg>
+              <div class="timer-content">
+                <div id="clock">25:00</div>
+                <span id="modeLabel">Focus time</span>
+              </div>
+            </div>
+
+            <label class="subject-label" for="subject">Study subject</label>
+            <div class="subject-row">
+              <select id="subject"></select>
+              <button id="addSubject" class="outline-light"
+                aria-label="Add subject">+</button>
+            </div>
+
+            <div class="timer-actions">
+              <button id="startBtn" class="primary">▶ Start focus</button>
+              <button id="resetBtn" class="outline-light">↻ Reset</button>
+            </div>
+            <p class="timer-hint" id="timerHint">
+              Choose a subject and begin your session.
+            </p>
+          </article>
+
+          <div class="side-cards">
+            <article class="panel goal-panel">
+              <div class="eyebrow">DAILY TARGET</div>
+              <h2>Goal progress</h2>
+              <div class="goal-ring" id="goalRing">
+                <div class="goal-inner">
+                  <strong id="goalPercent">0%</strong>
+                  <small>Completed</small>
+                </div>
+              </div>
+              <p id="goalText" class="center muted"></p>
+            </article>
+
+            <article class="panel">
+              <div class="eyebrow">TODAY</div>
+              <h2>Study overview</h2>
+              <div class="stat-row">
+                <div><strong id="todayMinutes">0</strong><small>Focus minutes</small></div>
+                <div><strong id="todaySessions">0</strong><small>Sessions</small></div>
+              </div>
+            </article>
+
+            <article class="panel insight">
+              <div class="eyebrow">✦ SMART INSIGHT</div>
+              <p id="insightText"></p>
+            </article>
+          </div>
+        </div>
+
+        <article class="panel weekly">
+          <div class="section-heading">
+            <div><div class="eyebrow">PERFORMANCE</div><h2>Last 7 days</h2></div>
+            <button class="text-btn" data-go="analyticsPage">View analytics →</button>
+          </div>
+          <div id="miniChart" class="chart"></div>
+        </article>
+      </section>
+
+      <section id="analyticsPage" class="page" hidden>
+        <div class="panel">
+          <div class="eyebrow">STUDY TRENDS</div>
+          <h2>Weekly focus time</h2>
+          <p class="muted">Completed focus minutes over the last seven days.</p>
+          <div id="weekChart" class="chart"></div>
+        </div>
+        <div class="panel spaced">
+          <h2>Subject breakdown</h2>
+          <p class="muted">All completed focus sessions.</p>
+          <div id="breakdown"></div>
+        </div>
+      </section>
+
+      <section id="historyPage" class="page" hidden>
+        <div class="panel">
+          <h2>Completed sessions</h2>
+          <p class="muted">Your saved study activity.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Subject</th><th>Duration</th></tr></thead>
+              <tbody id="historyRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="settingsPage" class="page" hidden>
+        <form id="settingsForm" class="panel settings">
+          <h2>Timer preferences</h2>
+          <p class="muted">Customize your study routine.</p>
+          <label>Focus duration (minutes)
+            <input id="focusSetting" type="number" min="1" max="180" required>
+          </label>
+          <label>Short break (minutes)
+            <input id="shortSetting" type="number" min="1" max="60" required>
+          </label>
+          <label>Long break (minutes)
+            <input id="longSetting" type="number" min="1" max="90" required>
+          </label>
+          <label>Daily goal (minutes)
+            <input id="goalSetting" type="number" min="1" max="1440" required>
+          </label>
+          <label class="check">
+            <input id="soundSetting" type="checkbox"> Session completion sound
+          </label>
+          <button class="primary" type="submit">Save preferences</button>
+          <p id="settingsMessage" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
